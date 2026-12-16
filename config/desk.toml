@@ -1,0 +1,59 @@
+# Safe defaults for a watch-and-plan desk. Amounts are SOL strings so they stay exact.
+# Risk can size a plan at or below these caps. Nothing in the program raises them.
+
+# Wrapped SOL. Pools that quote native SOL are treated as the same quote asset.
+QUOTE_ASSET_MINT = "So11111111111111111111111111111111111111112"
+
+# Empty means no pool may be ticketed. Add pool addresses before a review can
+# reach AWAITING_SIGNATURE.
+POOL_ALLOWLIST = []
+
+# Empty means the scout reads a few coins from the public pump.fun feed.
+# A non-empty list limits discovery to those mints.
+WATCHLIST_MINTS = []
+
+# Seconds. Pools younger than this are not planned.
+MIN_POOL_AGE = 3600
+
+# Minimum quote-side depth, in SOL. Thinner pools are rejected.
+MIN_QUOTE_DEPTH = "10"
+
+# Fraction. 0.05 is 5 percent. Unknown or wider spreads are rejected.
+MAX_SPREAD = "0.05"
+
+# Seconds. A quote older than this is stale: no trade.
+MAX_QUOTE_AGE = 20
+
+# Fraction of quote depth. A buy or the implied exit that would move price more
+# than this is rejected. Risk also lowers size to stay inside it.
+MAX_PRICE_IMPACT = "0.02"
+
+# Slippage printed on the human ticket. The program does not send the order.
+MAX_SLIPPAGE_BPS = 100
+
+# Hard cap on one ticket, in SOL.
+MAX_ORDER_DEBIT = "0.03"
+
+# Hard cap on open debit for one mint, in SOL.
+MAX_TOKEN_EXPOSURE = "0.03"
+
+# Hard cap on SOL treated as at risk today, in SOL.
+DAILY_LOSS_LIMIT = "0.09"
+
+# Non-terminal plans plus confirmed positions.
+MAX_OPEN_PLANS = 2
+
+# Only stdout is supported. There is no webhook and no bot token.
+REPORT_CHANNEL = "stdout"
+
+# How long an unsigned ticket stays valid, in seconds.
+APPROVAL_TTL_SECONDS = 180
+
+# Public read-only RPC. No API key. https, no userinfo, no query string.
+SOLANA_RPC_URL = "https://api.mainnet-beta.solana.com"
+
+# Ticker copied onto a different mint is rejected when the ticker is pinned.
+# Example (disabled):
+# [TICKER_PINS]
+# BONK = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+[TICKER_PINS]
